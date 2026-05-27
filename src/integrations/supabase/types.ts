@@ -14,7 +14,147 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chat_messages: {
+        Row: {
+          chat_type: string
+          content: string
+          created_at: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          chat_type?: string
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          chat_type?: string
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      journal_entries: {
+        Row: {
+          ai_reflection: string | null
+          content: string
+          created_at: string
+          id: string
+          mood: string | null
+          prompt: string | null
+          user_id: string
+        }
+        Insert: {
+          ai_reflection?: string | null
+          content: string
+          created_at?: string
+          id?: string
+          mood?: string | null
+          prompt?: string | null
+          user_id: string
+        }
+        Update: {
+          ai_reflection?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          mood?: string | null
+          prompt?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mood_logs: {
+        Row: {
+          created_at: string
+          id: string
+          mood: string
+          score: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          mood: string
+          score: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mood?: string
+          score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_emoji: string | null
+          created_at: string
+          goals: string[] | null
+          id: string
+          name: string | null
+          onboarded: boolean | null
+          reset_time: string | null
+          subscription_tier: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_emoji?: string | null
+          created_at?: string
+          goals?: string[] | null
+          id: string
+          name?: string | null
+          onboarded?: boolean | null
+          reset_time?: string | null
+          subscription_tier?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_emoji?: string | null
+          created_at?: string
+          goals?: string[] | null
+          id?: string
+          name?: string | null
+          onboarded?: boolean | null
+          reset_time?: string | null
+          subscription_tier?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ritual_completions: {
+        Row: {
+          completed_at: string
+          completed_on: string
+          id: string
+          ritual_name: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          completed_on?: string
+          id?: string
+          ritual_name: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          completed_on?: string
+          id?: string
+          ritual_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
